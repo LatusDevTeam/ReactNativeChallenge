@@ -1,3 +1,5 @@
+const { IgnorePlugin } = require("webpack");
+
 /** @type{import("@storybook/react-webpack5").StorybookConfig} */
 module.exports = {
   stories: [
@@ -16,6 +18,13 @@ module.exports = {
   framework: {
     name: "@storybook/react-webpack5",
     options: {},
+  },
+
+  // Stories are found by scanning components/, which would also bundle the
+  // Jest tests next to them. Keep test files out of the Storybook build.
+  webpackFinal: async (config) => {
+    config.plugins.push(new IgnorePlugin({ resourceRegExp: /\.test(\.[jt]sx?)?$/ }));
+    return config;
   },
 
   docs: {},
