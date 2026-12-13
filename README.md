@@ -5,6 +5,9 @@ knowledge. You should spend no more than 2 hours on this task.
 
 Fork this repo to get started, and send us an email with a link to your solution.
 
+You'll need Node.js 22 or later (see `.nvmrc`). The app runs in Expo Go, on
+an Android emulator, an iOS simulator or the web.
+
 ## The challenge
 
 You've been asked to create a component to display data of the following
